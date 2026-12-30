@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Team Holiday Calendar 2027</title>
+<meta name="claude:search" content="A 2027 yearly team holiday calendar. All twelve months show leave days in orange. Click any date to open a side panel with the occasion and the length of the break.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap');
+:root{color-scheme:light;--font:'neulis-neue','Neulis Neue','NeulisNeue-Regular',Outfit,system-ui,sans-serif;--bg:#fbfdff;--card:#fff;--ink:#353535;--mute:#6b6b6b;--line:#e6e9f4;--blue:#3131b7;--rust:#bc411d;--leave:#bc411d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font)}
+header{background:#fbfdff;color:#3131b7;border-bottom:1px solid var(--line);padding:28px 16px}
+header div{max-width:1068px;margin:auto;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.logo{width:min(250px,70vw);height:auto}.logo .cls-1{font-family:var(--font)}
+main{max-width:1100px;margin:auto;padding:24px 16px}
+h1,h2,h3{margin:0;font-weight:500}
+h1{font-size:clamp(1.5rem,4vw,2.2rem)}
+.key{display:flex;gap:20px;flex-wrap:wrap;margin:0 0 20px;color:var(--mute)}
+.key i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px}
+#year{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+h2{font-size:1.15rem;color:var(--blue);margin-bottom:10px}
+.g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.g span{font-size:12px;color:var(--mute)}
+.g button{font:inherit;color:var(--ink);background:none;border:0;border-radius:50%;aspect-ratio:1;cursor:pointer;padding:0}
+.g button:hover{box-shadow:inset 0 0 0 1px var(--blue)}
+button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.g .leave,.leave{background:var(--leave);color:#fff}
+.g .sel{outline:2px solid var(--blue);outline-offset:2px}
+aside{position:fixed;z-index:2;top:0;bottom:0;right:0;width:min(340px,90vw);background:var(--card);border-left:4px solid var(--rust);padding:calc(20px + env(safe-area-inset-top,0px)) 22px 20px;overflow:auto;transform:translateX(105%);visibility:hidden;transition:.2s}
+aside.open{transform:none;visibility:visible;box-shadow:-12px 0 30px #0002}
+#close{float:right;font:inherit;background:none;color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:4px 14px;cursor:pointer}
+.tag{display:inline-block;padding:3px 12px;border-radius:20px;margin:12px 0;border:1px solid var(--line)}
+aside h3{font-size:1.6rem;clear:both;padding-top:16px;color:var(--blue)}
+dt{color:var(--rust);margin-top:14px}dd{margin:0}
+@media(prefers-reduced-motion:reduce){aside{transition:none}}
+</style>
+</head>
+<body>
+<header><div><svg class="logo" role="img" aria-label="Designwave, Bringing Brands to Life" id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1848.9 447.6">
+  <defs>
+    <style>
+      .cls-1 {
+        font-family: NeulisNeue-Regular, 'Neulis Neue';
+        font-size: 91.49px;
+      }
+
+      .cls-1, .cls-2 {
+        fill: #3131b7;
+      }
+
+      .cls-3 {
+        letter-spacing: 0em;
+      }
+
+      .cls-4 {
+        letter-spacing: 0em;
+      }
+
+      .cls-5 {
+        letter-spacing: 0em;
+      }
+
+      .cls-6 {
+        letter-spacing: 0em;
+      }
+
+      .cls-7 {
+        letter-spacing: 0em;
+      }
+    </style>
+  </defs>
+  <g id="Layer_1-2" data-name="Layer 1">
+    <path class="cls-2" d="M0,17.12h85.54c63.67,0,111.51,46.88,111.51,109.29s-47.84,109.28-111.51,109.28H0V17.12ZM43.72,58.29v136.22h40.86c38.65,0,67.48-29.14,67.48-68.1s-28.83-68.12-67.48-68.12H43.72Z"/>
+    <path class="cls-2" d="M220.43,168.71c-8.36-47.43,22.13-89.79,70.8-98.37,48.66-8.59,91.81,20.8,100.28,68.85.77,4.36,1.34,9.41,1.11,13.63l-126.35,22.27c8.94,19.66,27.84,30.16,49.67,26.31,16.54-2.91,28.95-12.82,34.3-24.38l44-7.76c-6.62,33.66-34.33,60.73-73.02,67.56C271.93,245.51,228.8,216.12,220.43,168.71M261.36,145.4l83.92-14.79c-8.4-18.46-26.93-28.71-47.84-25.02C276.85,109.22,263.51,124.76,261.36,145.4"/>
+    <path class="cls-2" d="M411.82,187.23h41.49c0,11.08,10.78,18.37,25.67,18.37,13.62,0,23.12-6.33,23.12-14.89,0-26.29-87.75-11.08-87.75-69.06,0-32.63,27.25-51.31,62.73-51.31,37.69,0,63.67,20.9,63.67,49.73h-41.18c0-9.5-9.19-16.16-22.81-16.16-12.67,0-21.22,5.7-21.22,13.94,0,25.66,88.07,10.77,88.07,68.75,0,31.68-25.98,52.9-64.63,52.9S411.82,217.64,411.82,187.23"/>
+    <path class="cls-2" d="M568,24.84c.42-14.26,11.83-24.98,26.26-24.84,14.33.15,26.1,12.16,25.67,26.49-.42,14.26-11.82,24.98-26.25,24.83C579.34,51.18,567.58,39.17,568,24.84M573.38,74.13h41.18v161.57h-41.18V74.13Z"/>
+    <path class="cls-2" d="M645.6,150.8c0-45.62,33.9-80.47,78.57-80.47,21.85,0,39.92,8.24,52.9,22.18v-18.37h41.18v144.13c0,49.11-33.25,81.42-83,81.42-41.81,0-74.13-22.49-80.46-57.65h42.45c4.75,12.98,20.27,21.22,38.34,21.22,25.34,0,41.49-16.16,41.49-43.09v-10.77c-12.98,13.63-31.05,21.87-52.59,21.87C679.5,231.27,645.6,196.73,645.6,150.8M777.07,150.8c0-23.76-19.32-41.82-44.35-41.82s-44.66,18.06-44.66,41.82,19,42.13,44.66,42.13S777.07,174.88,777.07,150.8"/>
+    <path class="cls-2" d="M856.9,74.13h41.18v18.06c13.07-14.7,31.54-22.33,53.31-21.83,34.09.77,61.05,29.23,61.05,63.33v48.47c0,7.53,6.1,13.62,13.63,13.62h3.48v39.92h-11.72c-30.73,0-46.57-15.21-46.57-44.67v-44.67c0-21.86-13.94-36.12-35.16-36.12-22.81,0-38.02,14.58-38.02,36.75v88.71h-41.18V74.13Z"/>
+    <path class="cls-2" d="M1293.94,207.79c-3.89-50.47,34.03-99.05,83.24-109.93,18.23-4.03,40.06-2.85,55.53,9.16.21-7.53.35-11.27.68-18.75q22.2-5.49,44.41-10.9c-.11,39.15-.24,78.3-.57,117.45-.1,10.82,4.81,15.89,14.04,13.58,1.32-.33,1.98-.5,3.3-.82q-.46,24.96-.75,49.92c-4.77.8-7.17,1.23-11.95,2.1-17.02,4.11-36.47-.14-43.97-17.3-11.9,20.93-33.26,36.45-57.06,39.91C1332.52,289.22,1297.59,255.22,1293.94,207.79M1432.96,173.7c-.06-33.6-30.6-43.94-58.27-33.03-19.4,7.66-34.6,26.78-36.96,47.41-3.31,28.92,16.93,60.98,49.73,52.49C1416.41,233.07,1433.01,201.9,1432.96,173.7"/>
+    <path class="cls-2" d="M1675.35,156.13c-8.8-160.94,191.38-137.19,172.26,10.28-43.27-1.6-83.62-4.37-127.5-2.97,1.37,36.85,24.38,47.3,48.61,44.14,14.63-1.91,28.08-10.83,34.29-24.41,14.77.18,29.08.87,43.8,2.11-6.35,34.45-40.85,59.81-73.01,67.12C1714.71,265.83,1678.81,206.4,1675.35,156.13M1716.25,129.13c27.61-2.31,62.29-.39,89.93,2.04C1809.84,71.19,1711.41,69.82,1716.25,129.13"/>
+    <path class="cls-2" d="M1374.86,18.88c-103.98,1.06-113.83,67.82-126.03,96.43-.87,2.06-1.76,4.12-2.64,6.19-.13,0-.2,0-.33,0-.49,1.48-.73,2.21-1.21,3.67-11.86,36.94-20.38,73.89-28.56,111.76-.98-2.51-1.48-3.79-2.45-6.34-13.84-36.71-25.1-71.56-31.78-110.33-13.26-.88-26.61-2.28-39.77-4.17-9.84,34.05-20.45,67.48-32.11,100.96-12.54-37.62-23.11-75.1-31.91-113.78q-23.38-6.08-46.25-14.03c17.45,56.08,34.45,112.28,57.2,166.51,13.93,1.96,27.85,4.38,41.66,7.06,13.53-27.69,20.38-58.68,29.39-87.98,11.63,34.16,23.41,68.5,38.4,101.37,13.79,2.63,27.71,4.97,41.62,6.84,4.44-7.55,6.31-12.67,9.83-24.43.08.03.13.05.21.08,1.44-5.12,2.13-7.85,3.48-13.56,10.36-43.28,20.78-84.66,37.22-126.12-.08,0-.12.02-.2.02,29.12-62.26,40.72-64.12,86.95-62.09,28.72,1.27,57.81-3.42,86.1-12,5.7-1.73,10.65-3.34,14.95-4.86.05-12.66.03-25.33-.12-37.98C1473.87,3.69,1447.31,21.97,1374.86,18.88"/>
+    <path class="cls-2" d="M1498.86,68.08c16.8-3.77,33.65-7.31,50.57-10.47,22.8,35.68,32.33,75.38,41.86,116.18q11.38-33.61,23.28-67.05c5.18-17.56,13.75-37.88,8.52-56.54,14.74-.42,29.41-.64,44.16-.64,3.83,22.55-6.17,46.2-13.01,67.14-15.53,43.66-30.47,87.49-43.83,131.87-14.68.02-29.34.05-44.01.28C1548.58,185.77,1533.18,124.49,1498.86,68.08"/>
+    <text class="cls-1" transform="translate(416.11 424.18)" textLength="1012" lengthAdjust="spacingAndGlyphs">Bringing Brands to Life</text>
+  </g>
+</svg><h1>Team holidays 2027</h1></div></header>
+<main>
+<div class="key"><span><i class="leave"></i>Leave (Sundays and holidays)</span><span>Click a date for details</span></div>
+<div id="year"></div>
+</main>
+<aside id="side" aria-label="Date details"><button id="close">Close</button><div id="info" aria-live="polite"></div></aside>
+<script>
+// Edit holidays here: 'month-day': 'name'
+const H={'1-1':"New Year's Day",'1-26':'Republic Day','3-22':'Holi / Dhulivandan','8-15':'Independence Day','8-17':'Raksha Bandhan','9-4':'Ganesh Chaturthi','10-2':'Gandhi Jayanti','10-9':'Dussehra / Vijayadashami','10-27':'Dhanteras','10-28':'Narak Chaturdashi','10-29':'Diwali – Lakshmi Pujan','10-30':'Diwali – Balipratipada','10-31':'Bhai Dooj / Bhaubeij','12-31':"New Year's Eve"};
+const key=d=>(d.getMonth()+1)+'-'+d.getDate();
+const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const name=d=>d.getFullYear()==2027?H[key(d)]:undefined;
+const off=d=>d.getDay()==0||!!name(d);
+const long=d=>d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const short=d=>d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+const why=d=>name(d)||(d.getDay()==0?'Sunday weekly off':'Working day');
+const side=document.getElementById('side'),info=document.getElementById('info');
+let last;
+function show(d,b){
+  last&&last.classList.remove('sel');last=b;b.classList.add('sel');
+  let cls='',type='Working day',title='Working day',rows='';
+  if(off(d)){
+    cls='leave';type=name(d)?'Holiday':'Weekly off';title=why(d);
+    let s=d,e=d;
+    while(off(add(s,-1)))s=add(s,-1);
+    while(off(add(e,1)))e=add(e,1);
+    const n=Math.round((e-s)/864e5)+1;
+    rows+=`<dt>Break</dt><dd>${n==1?'1 day':n+' days in a row: '+short(s)+' to '+short(e)}</dd>`;
+  }
+  let next=add(d,1);
+  while(next.getFullYear()==2027&&!name(next))next=add(next,1);
+  if(name(next))rows+=`<dt>Next holiday</dt><dd>${name(next)}, ${short(next)}</dd>`;
+  info.innerHTML=`<h3>${title}</h3><span class="tag ${cls}">${type}</span><dl><dt>Date</dt><dd>${long(d)}</dd>${rows}</dl>`;
+  side.classList.add('open');
+}
+const shut=()=>{side.classList.remove('open');last&&last.focus()};
+document.getElementById('close').onclick=shut;
+addEventListener('keydown',e=>e.key=='Escape'&&shut());
+for(let m=0;m<12;m++){
+  const sec=document.createElement('section'),first=new Date(2027,m,1);
+  sec.innerHTML=`<h2>${first.toLocaleDateString('en-IN',{month:'long'})}</h2><div class="g">${'Sun Mon Tue Wed Thu Fri Sat'.split(' ').map(x=>`<span>${x}</span>`).join('')}${'<span></span>'.repeat(first.getDay())}</div>`;
+  for(let d=first;d.getMonth()==m;d=add(d,1)){
+    const b=document.createElement('button');
+    b.textContent=d.getDate();
+    b.className=off(d)?'leave':'';
+    b.setAttribute('aria-label',long(d)+', '+why(d));
+    b.onclick=()=>show(d,b);
+    sec.lastChild.append(b);
+  }
+  document.getElementById('year').append(sec);
+}
+</script>
+</body>
+</html>
