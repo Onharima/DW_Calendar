@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Team Holiday Calendar 2027</title>
-<meta name="claude:search" content="A 2027 yearly team holiday calendar. All twelve months show leave days in orange. Click any date to open a side panel with the occasion and the length of the break.">
+<meta name="claude:search" content="A 2027 yearly team holiday calendar. All twelve months show Sundays in orange and holidays in green. Click any date to open a pop-up with the occasion and the length of the break.">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap');
 :root{color-scheme:light;--font:'neulis-neue','Neulis Neue','NeulisNeue-Regular',Outfit,system-ui,sans-serif;--bg:#fbfdff;--card:#fff;--ink:#353535;--mute:#6b6b6b;--line:#e6e9f4;--blue:#3131b7;--rust:#bc411d;--leave:#bc411d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -27,14 +27,17 @@ h2{font-size:1.15rem;color:var(--blue);margin-bottom:10px}
 .g button:hover{box-shadow:inset 0 0 0 1px var(--blue)}
 button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .g .leave,.leave{background:var(--leave);color:#fff}
-.g .sel{outline:2px solid var(--blue);outline-offset:2px}
-aside{position:fixed;z-index:2;top:0;bottom:0;right:0;width:min(340px,90vw);background:var(--card);border-left:4px solid var(--rust);padding:calc(20px + env(safe-area-inset-top,0px)) 22px 20px;overflow:auto;transform:translateX(105%);visibility:hidden;transition:.2s}
-aside.open{transform:none;visibility:visible;box-shadow:-12px 0 30px #0002}
-#close{float:right;font:inherit;background:none;color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:4px 14px;cursor:pointer}
+dialog{width:min(380px,calc(100vw - 32px));max-height:85vh;padding:0;border:0;border-radius:16px;background:#fff;color:#353535}
+dialog::backdrop{background:#353535;opacity:.5}
+#box{padding:22px}
+#close{float:right;font:inherit;background:none;color:#353535;border:1px solid var(--line);border-radius:20px;padding:4px 14px;cursor:pointer}
+.g .hol{box-shadow:inset 0 0 0 3px #16a34a}
+.g .leave.hol{background:var(--leave);box-shadow:0 0 0 3px #16a34a}
+.key i.hol,.tag.hol{background:#16a34a33;border:2px solid #16a34a}
+.g .hol{background:#16a34a33}
 .tag{display:inline-block;padding:3px 12px;border-radius:20px;margin:12px 0;border:1px solid var(--line)}
-aside h3{font-size:1.6rem;clear:both;padding-top:16px;color:var(--blue)}
+dialog h3{font-size:1.6rem;clear:both;padding-top:16px;color:var(--blue)}
 dt{color:var(--rust);margin-top:14px}dd{margin:0}
-@media(prefers-reduced-motion:reduce){aside{transition:none}}
 </style>
 </head>
 <body>
@@ -86,10 +89,10 @@ dt{color:var(--rust);margin-top:14px}dd{margin:0}
   </g>
 </svg><h1>Team holidays 2027</h1></div></header>
 <main>
-<div class="key"><span><i class="leave"></i>Leave (Sundays and holidays)</span><span>Click a date for details</span></div>
+<div class="key"><span><i class="leave"></i>Sunday</span><span><i class="hol"></i>Listed holiday</span><span>Click a date for details</span></div>
 <div id="year"></div>
 </main>
-<aside id="side" aria-label="Date details"><button id="close">Close</button><div id="info" aria-live="polite"></div></aside>
+<dialog id="modal" aria-label="Date details"><div id="box"><button id="close">Close</button><div id="info"></div></div></dialog>
 <script>
 // Edit holidays here: 'month-day': 'name'
 const H={'1-1':"New Year's Day",'1-26':'Republic Day','3-22':'Holi / Dhulivandan','8-15':'Independence Day','8-17':'Raksha Bandhan','9-4':'Ganesh Chaturthi','10-2':'Gandhi Jayanti','10-9':'Dussehra / Vijayadashami','10-27':'Dhanteras','10-28':'Narak Chaturdashi','10-29':'Diwali – Lakshmi Pujan','10-30':'Diwali – Balipratipada','10-31':'Bhai Dooj / Bhaubeij','12-31':"New Year's Eve"};
@@ -100,13 +103,11 @@ const off=d=>d.getDay()==0||!!name(d);
 const long=d=>d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 const short=d=>d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
 const why=d=>name(d)||(d.getDay()==0?'Sunday weekly off':'Working day');
-const side=document.getElementById('side'),info=document.getElementById('info');
-let last;
-function show(d,b){
-  last&&last.classList.remove('sel');last=b;b.classList.add('sel');
+const modal=document.getElementById('modal'),info=document.getElementById('info');
+function show(d){
   let cls='',type='Working day',title='Working day',rows='';
   if(off(d)){
-    cls='leave';type=name(d)?'Holiday':'Weekly off';title=why(d);
+    cls=d.getDay()==0?'leave':'hol';type=name(d)?'Holiday':'Weekly off';title=why(d);
     let s=d,e=d;
     while(off(add(s,-1)))s=add(s,-1);
     while(off(add(e,1)))e=add(e,1);
@@ -117,20 +118,19 @@ function show(d,b){
   while(next.getFullYear()==2027&&!name(next))next=add(next,1);
   if(name(next))rows+=`<dt>Next holiday</dt><dd>${name(next)}, ${short(next)}</dd>`;
   info.innerHTML=`<h3>${title}</h3><span class="tag ${cls}">${type}</span><dl><dt>Date</dt><dd>${long(d)}</dd>${rows}</dl>`;
-  side.classList.add('open');
+  modal.showModal();
 }
-const shut=()=>{side.classList.remove('open');last&&last.focus()};
-document.getElementById('close').onclick=shut;
-addEventListener('keydown',e=>e.key=='Escape'&&shut());
+document.getElementById('close').onclick=()=>modal.close();
+modal.onclick=e=>{if(e.target===modal)modal.close()};
 for(let m=0;m<12;m++){
   const sec=document.createElement('section'),first=new Date(2027,m,1);
   sec.innerHTML=`<h2>${first.toLocaleDateString('en-IN',{month:'long'})}</h2><div class="g">${'Sun Mon Tue Wed Thu Fri Sat'.split(' ').map(x=>`<span>${x}</span>`).join('')}${'<span></span>'.repeat(first.getDay())}</div>`;
   for(let d=first;d.getMonth()==m;d=add(d,1)){
     const b=document.createElement('button');
     b.textContent=d.getDate();
-    b.className=off(d)?'leave':'';
+    b.className=(d.getDay()==0?'leave':'')+(name(d)?' hol':'');
     b.setAttribute('aria-label',long(d)+', '+why(d));
-    b.onclick=()=>show(d,b);
+    b.onclick=()=>show(d);
     sec.lastChild.append(b);
   }
   document.getElementById('year').append(sec);
