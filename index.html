@@ -35,6 +35,13 @@ dialog::backdrop{background:#353535;opacity:.5}
 .g .leave.hol{background:var(--leave);box-shadow:0 0 0 3px #16a34a}
 .key i.hol,.tag.hol{background:#16a34a33;border:2px solid #16a34a}
 .g .hol{background:#16a34a33}
+.g .great{box-shadow:inset 0 0 0 3px #3131b7}
+#box{position:relative}
+.wait{display:block;margin:12px 0;font:inherit;background:#3131b7;color:#fff;border:0;border-radius:20px;padding:8px 18px;cursor:pointer}
+.confetti{position:absolute;top:56px;right:8px;width:40%;height:200px;overflow:hidden;pointer-events:none}
+.confetti i{position:absolute;top:-12px;width:7px;height:11px;opacity:0;animation:fall 1.8s ease-in 2}
+@keyframes fall{10%{opacity:1}100%{transform:translateY(210px) rotate(540deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.confetti{display:none}}
 .tag{display:inline-block;padding:3px 12px;border-radius:20px;margin:12px 0;border:1px solid var(--line)}
 dialog h3{font-size:1.6rem;clear:both;padding-top:16px;color:var(--blue)}
 dt{color:var(--rust);margin-top:14px}dd{margin:0}
@@ -118,10 +125,28 @@ function show(d){
   while(next.getFullYear()==2027&&!name(next))next=add(next,1);
   if(name(next))rows+=`<dt>Next holiday</dt><dd>${name(next)}, ${short(next)}</dd>`;
   info.innerHTML=`<h3>${title}</h3><span class="tag ${cls}">${type}</span><dl><dt>Date</dt><dd>${long(d)}</dd>${rows}</dl>`;
+  if(key(d)=='12-15'){
+    info.querySelector('h3').textContent='Surprise';
+    info.querySelector('.tag').outerHTML='<button class="wait">Wait for the day</button>';
+    info.querySelector('.wait').onclick=party;
+    party();
+  }
   modal.showModal();
 }
 document.getElementById('close').onclick=()=>modal.close();
 modal.onclick=e=>{if(e.target===modal)modal.close()};
+function party(){
+  info.querySelector('.confetti')?.remove();
+  const c=document.createElement('div');
+  c.className='confetti';
+  c.setAttribute('aria-hidden','true');
+  for(let i=0;i<36;i++){
+    const p=document.createElement('i');
+    p.style.cssText=`left:${Math.random()*95}%;background:${['#3131b7','#bc411d'][i%2]};animation-delay:${Math.random()*1.2}s`;
+    c.append(p);
+  }
+  info.append(c);
+}
 for(let m=0;m<12;m++){
   const sec=document.createElement('section'),first=new Date(2027,m,1);
   sec.innerHTML=`<h2>${first.toLocaleDateString('en-IN',{month:'long'})}</h2><div class="g">${'Sun Mon Tue Wed Thu Fri Sat'.split(' ').map(x=>`<span>${x}</span>`).join('')}${'<span></span>'.repeat(first.getDay())}</div>`;
@@ -130,6 +155,7 @@ for(let m=0;m<12;m++){
     b.textContent=d.getDate();
     b.className=(d.getDay()==0?'leave':'')+(name(d)?' hol':'');
     b.setAttribute('aria-label',long(d)+', '+why(d));
+    if(key(d)=='12-15'){b.classList.add('great');b.setAttribute('aria-label',long(d)+', Surprise')}
     b.onclick=()=>show(d);
     sec.lastChild.append(b);
   }
